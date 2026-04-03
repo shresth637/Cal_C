@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Backdrop for mobile history -->
+    <div class="backdrop" id="backdrop"></div>
+
+    <div class="container">
+        <div class="calculator">
+            <!-- Header with theme toggle -->
+            <div class="calculator-header">
+                <h1>Calculator</h1>
+                <div class="theme-toggle">
+                    <button id="themeToggle" aria-label="Toggle theme">
+                        <span class="sun">☀️</span>
+                        <span class="moon">🌙</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mode Toggle -->
+            <div class="mode-toggle">
+                <button id="basicMode" class="mode-btn active">Basic</button>
+                <button id="scientificMode" class="mode-btn">Scientific</button>
+            </div>
+
+            <!-- Display -->
+            <div class="display-container">
+                <div class="previous-operand" id="previousOperand"></div>
+                <div class="current-operand" id="currentOperand">0</div>
+            </div>
+
+            <!-- Calculator Buttons -->
+            <div class="buttons" id="buttonGrid">
+                <!-- Scientific Mode Buttons (Hidden by default) -->
+                <div class="scientific-buttons" id="scientificButtons">
+                    <button class="btn function-btn" data-function="sin">sin</button>
+                    <button class="btn function-btn" data-function="cos">cos</button>
+                    <button class="btn function-btn" data-function="tan">tan</button>
+                    <button class="btn function-btn" data-function="log">log</button>
+                    
+                    <button class="btn function-btn" data-function="sqrt">√</button>
+                    <button class="btn function-btn" data-function="pow">x²</button>
+                    <button class="btn function-btn" data-function="exp">eˣ</button>
+                    <button class="btn function-btn" data-function="pi">π</button>
+                </div>
+
+                <!-- Basic Mode Buttons -->
+                <div class="basic-buttons">
+                    <button class="btn function-btn" data-action="clear">C</button>
+                    <button class="btn function-btn" data-action="delete">⌫</button>
+                    <button class="btn function-btn" data-action="percent">%</button>
+                    <button class="btn operator-btn" data-operator="/">÷</button>
+                    
+                    <button class="btn number-btn" data-number="7">7</button>
+                    <button class="btn number-btn" data-number="8">8</button>
+                    <button class="btn number-btn" data-number="9">9</button>
+                    <button class="btn operator-btn" data-operator="*">×</button>
+                    
+                    <button class="btn number-btn" data-number="4">4</button>
+                    <button class="btn number-btn" data-number="5">5</button>
+                    <button class="btn number-btn" data-number="6">6</button>
+                    <button class="btn operator-btn" data-operator="-">−</button>
+                    
+                    <button class="btn number-btn" data-number="1">1</button>
+                    <button class="btn number-btn" data-number="2">2</button>
+                    <button class="btn number-btn" data-number="3">3</button>
+                    <button class="btn operator-btn" data-operator="+">+</button>
+                    
+                    <button class="btn number-btn zero" data-number="0">0</button>
+                    <button class="btn number-btn" data-number=".">.</button>
+                    <button class="btn equals-btn" data-action="calculate">=</button>
+                </div>
+            </div>
+
+            <!-- History Toggle -->
+            <button class="history-toggle" id="historyToggle">
+                📜 Show History
+            </button>
+        </div>
+
+        <!-- History Panel -->
+        <div class="history-panel hidden" id="historyPanel">
+            <div class="history-header">
+                <h2>📜 History</h2>
+                <div class="history-actions">
+                    <button id="clearHistory" class="clear-history-btn">Clear All</button>
+                    <button id="closeHistory" class="close-history-btn">✕</button>
+                </div>
+            </div>
+            <div class="history-list" id="historyList">
+                <p class="no-history">No calculations yet</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
